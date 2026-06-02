@@ -1,0 +1,34 @@
+@model List<TouristGuide.Models.City>
+
+<div class="container">
+    <h1>Города</h1>
+    <p class="intro">На этой странице можно посмотреть список городов и найти город по названию.</p>
+
+    <form method="get" class="search-box">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Введите название города" />
+        <button type="submit">Поиск</button>
+    </form>
+
+    @if (Model.Count == 0)
+    {
+        <div class="card">
+            <p>Города не найдены.</p>
+        </div>
+    }
+
+    <div class="cards">
+        @foreach (var city in Model)
+        {
+            <div class="card">
+                <img src="@city.PhotoUrl" alt="@city.Name" />
+
+                <h2>@city.Name</h2>
+
+                <p><b>Регион:</b> @city.Region</p>
+                <p><b>Население:</b> @city.Population человек</p>
+
+                <a class="button-link" href="/Cities/Details/@city.Id">Подробнее</a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@model TouristGuide.Models.Attraction
+
+<div class="container">
+    <div class="card">
+        <h1>@Model.Name</h1>
+
+        <img src="@Model.PhotoUrl" alt="@Model.Name" />
+
+        <p><b>Город:</b> @Model.City.Name</p>
+
+        <h3>История</h3>
+        <p>@Model.History</p>
+
+        <p><b>Часы работы:</b> @Model.WorkingHours</p>
+
+        @if (Model.Price.HasValue && Model.Price > 0)
+        {
+            <p><b>Стоимость посещения:</b> @Model.Price рублей</p>
+        }
+        else
+        {
+            <p><b>Стоимость посещения:</b> бесплатно</p>
+        }
+
+        <a class="back-link" href="/Cities/Details/@Model.CityId">Назад к городу</a>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+@model TouristGuide.Models.City
+
+<div class="container">
+    <div class="card">
+        <h1>@Model.Name</h1>
+
+        <img src="@Model.PhotoUrl" alt="@Model.Name" />
+
+        <p><b>Регион:</b> @Model.Region</p>
+        <p><b>Население:</b> @Model.Population человек</p>
+
+        <h3>Герб</h3>
+        <img class="small-image" src="@Model.CoatOfArmsUrl" alt="Герб @Model.Name" />
+
+        <h3>История города</h3>
+        <p>@Model.History</p>
+    </div>
+
+    <h2>Достопримечательности</h2>
+
+    <div class="cards">
+        @foreach (var attraction in Model.Attractions)
+        {
+            <div class="card">
+                <img src="@attraction.PhotoUrl" alt="@attraction.Name" />
+
+                <h3>@attraction.Name</h3>
+
+                <p>@attraction.ShortDescription</p>
+
+                <a class="button-link" href="/Attractions/Details/@attraction.Id">Подробнее</a>
+            </div>
+        }
+    </div>
+
+    <a class="back-link" href="/Cities">Назад к списку городов</a>
+</div>
